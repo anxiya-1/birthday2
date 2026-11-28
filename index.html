@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>给吴晓彤的生日惊喜</title>
+        <style>
+            *{
+                margin:0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body{
+                min-height: 100vh;
+                background: linear-gradient(135deg,#07152f,#173c72,#101b42);
+                font-family: "Microsoft YaHei",sans-serif;
+                color: white;
+                overflow-x:hidden;
+
+            }
+            body::before{
+                content: "";
+                position: fixed;
+                inset: 0;
+                background-image: radial-gradient(white 1px,transparent 1px),
+                radial-gradient(#9edcff 1px,transparent 1px);
+                background-size: 50px 50px, 90px 90px;
+                opacity: 0.3;
+                pointer-events: none;
+            }
+            .container{
+                width: 90%;
+                max-width: 500px;
+                margin: auto;
+                padding: 35px 0;
+                text-align: center;
+                position: relative;
+            }
+            h1{
+                font-size: 36px;
+                color: #b9dcff;
+                margin-bottom:15px;
+                text-shadow: 0 0 20px #66baff;
+                animation: glow 2s infinite alternate;
+            }
+
+            .subtitle{
+                font-size: 15px;
+                color: #dcecff;
+                line-height: 2;
+                margin-bottom: 25px;
+            }
+            .gojo-img{
+                width: 100%;
+                border-radius: 20px;
+                box-shadow: 0 0 30px #6ebaff66;
+                border: 2px solid #8dcaff;
+            }
+            .dialogue{
+                margin-top: 25px;
+                padding: 22px;
+                background: rgba(15, 35, 79, 0.9);
+                border: 1px solid #83caff;
+                border-radius: 15px;
+                box-shadow: 0 0 20px #5daeff44;
+            }
+            .dialogue h3{
+                color: #8dccff;
+                margin-bottom: 15px;
+            }
+            .dialogue p{
+                font-size: 16px;
+                line-height: 2;
+                min-height: 65px;
+            }
+            button{
+                width: 85%;
+                margin-top: 20px;
+                padding: 14px;
+                border: none;
+                border-radius: 30px;
+                background: linear-gradient(90deg,#4d91d8,#8aafff);
+                color: white;
+                font-size: 16px;
+                cursor: pointer;
+                box-shadow: 0 0 20px #80bdff66;
+                transition: 0.3s;
+            }
+            butyton:hover{
+                transform: scale(1.05);
+                box-shadow: 0 0 30px #8acbff;
+            }
+            .letter{
+                display:none;
+                margin-top: 25px;
+                padding: 25px;
+                background: #fff0f6;
+                color: #4b5270;
+                border-radius: 20px;
+                line-height: 2.2;
+                text-align: left;
+                animation: appear 1s;
+            }
+            .letter h2{
+                text-align: center;
+                color: #d16d9c;
+                margin-bottom: 15px;
+            }
+            .letter p{
+                margin-bottom: 10px;
+            }
+            .footer{
+                margin-top: 35px;
+                color: #a9c8e8;
+                font-size: 13px;
+            }
+            .heart{
+                position: fixed;
+                bottom: -30px;
+                animation: float 7s linear forwards;
+                pointer-events: none;
+            }
+            @keyframes float{
+                to{
+                    transform: translateY(-110vh)rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            @keyframes glow{
+                from{
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to{
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <h1>吴晓彤，生日快乐！🎂</h1>
+            <div>
+                今天是一个特别的日子。<br>
+                因为今天，有一个特别的女孩过生日。
+            </div>
+            <img src="gojo.jpg" class="gojo-img" alt="五条老师的生日祝福">
+            <div>
+                <h3>五条悟 · SPECIAL MESSAGE</h3>
+                <p id="dialogueText">
+                     哟，吴晓彤。<br>
+                     今天是你的生日啊？<br>
+                     身为最强，当然要准备一点特别的惊喜。
+                </p>
+
+            </div>
+            <button onclick="nextDialogue()">听听五条老师还想说什么✨</button>
+            <button onclick="openLetter()">打开隐藏祝福💌</button>
+            <div class="letter" id="letter">
+                <h2>给吴晓彤的信❤️</h2>
+                <p>To:晓彤</p>
+                <P>
+                    生日快乐🎂
+                </P>
+                <p>
+                    新的一岁里，你每天都有值得开心的小事，
+                    想做的事情都能慢慢实现，
+                    遇到的人和风景都温柔又美好。
+                </p>
+                <p>
+                    认识你是一件很开心的事，
+                    准备这份小惊喜的时候，
+                    也偷偷期待着你看到它时会笑一下。
+                </p>
+                <p>
+                    以后也要继续做那个可爱、
+                    闪闪发光的自己。
+                </p>
+                <p>
+                    愿你被偏爱，
+                    也愿所有美好都如期而至。
+                </p>
+                <p>
+                    其实，认识你是一件很开心的事情。
+                    希望以后每一个特别的日子，
+                    我都能参与其中。
+                </p>
+                <p>
+                    ---一个希望你天天开心的人❤️
+                </p>
+            </div>
+            <div class="footer">
+                这份小小的心意，只属于今天的你。<br>
+                愿你新的一岁，平安喜乐，万事顺遂。
+            </div>
+        </div>
+        <script>
+            const dialogus=["哟，吴晓彤。今天是你的生日啊？<br>身为最强，当然要准备一点特别的惊喜。",
+
+            "生日快乐！今天你最大，想许什么愿望都可以。<br>嗯？让我帮你实现？那可要看是什么愿望了（笑）。",
+
+            "新的一岁，要一直开心。<br>不开心的时候也别忘了，你值得被很多很多温柔对待。",
+
+            "好了，祝福送到。今天记得多吃一点蛋糕。<br>毕竟生日一年只有一次嘛。"]
+            let index=0;
+            
+            function nextDialogue(){
+                index++;
+                if(index>=dialogus.length){
+                    index=0;
+                }
+                document.getElementById("dialogueText").innerHTML=dialogus[index];
+            }
+            function openLetter(){
+                let letter=document.getElementById("letter");
+                letter.style.display="block";
+                letter.scrollIntoView({
+                    behavior:"smooth",
+                    block:"center"
+                })
+
+                
+            }
+            function createHeart(){
+                const heart=document.createElement("div");
+                heart.className="heart";
+                const symbols=["❤️", "💙", "✨", "♡", "❄️"];
+                heart.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+                heart.style.left=Math.random()*100+"vw";
+                heart.style.fontSize=(15+Math.random()*20)+"px";
+                heart.style.animationDuration=(5+Math.random()*5)+"s";
+                document.body.appendChild(heart);
+                setTimeout(()=>{
+                    heart.remove();
+                },10000);
+            }
+            setInterval(createHeart,600);
+        </script>
+    </body>
+</html>
